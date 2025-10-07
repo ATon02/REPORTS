@@ -1,0 +1,48 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: "Reports"
+  devtools:
+    add-properties: false
+  h2:
+    console:
+      enabled: true
+      path: "/h2"
+  profiles:
+    include: null
+  data:
+    mongodb:
+      uri: "mongodb://anderson:123456At@localhost:27017/reports?authSource=admin"
+      username: "anderson"
+      password: "123456At"
+entrypoint:
+  sqs:
+    registerbootcamp:
+      region: "us-east-1"
+      endpoint: "http://localhost:4566"
+      queueUrl: "http://localhost:4566/000000000000/register-bootcamp"
+      waitTimeSeconds: 20
+      maxNumberOfMessages: 10
+      visibilityTimeoutSeconds: 10
+      numberOfThreads: 1
+    registeruserinbootcamp:
+      region: "us-east-1"
+      endpoint: "http://localhost:4566"
+      queueUrl: "http://localhost:4566/000000000000/register-user-in-bootcamp"
+      waitTimeSeconds: 20
+      maxNumberOfMessages: 10
+      visibilityTimeoutSeconds: 10
+      numberOfThreads: 1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"

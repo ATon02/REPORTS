@@ -6,4 +6,5 @@ import reactor.core.publisher.Mono;
 public interface BootcampDataRepository {
     Mono<Void> saveBootcampData(BootcampData bootcampData);
     Mono<Void> updateRegistedPerson(Long bootcampId);
+    Mono<BootcampData> getMorePeopleRegistered();
 }

@@ -37,4 +37,9 @@ public class BootcampRepositoryAdapter extends AdapterOperations<BootcampData/* 
                 })
                 .then();
     }
+
+    @Override
+    public Mono<BootcampData> getMorePeopleRegistered() {
+        return repository.getMorePeopleRegistered().next().map(this::toEntity);
+    }
 }

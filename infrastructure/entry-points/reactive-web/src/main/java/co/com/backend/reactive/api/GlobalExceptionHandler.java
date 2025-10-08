@@ -44,7 +44,7 @@ public class GlobalExceptionHandler extends AbstractErrorWebExceptionHandler {
         if (error instanceof NoResourceFoundException) {
             status = HttpStatus.NOT_FOUND;
         }else if (error instanceof RuntimeException) {
-            status = HttpStatus.NOT_FOUND;
+            status = HttpStatus.BAD_REQUEST;
         } else {
             status = HttpStatus.INTERNAL_SERVER_ERROR;
         }

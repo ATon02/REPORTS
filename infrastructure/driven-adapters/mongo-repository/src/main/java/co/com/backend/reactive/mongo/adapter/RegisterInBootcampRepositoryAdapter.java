@@ -9,6 +9,7 @@ import co.com.backend.reactive.mongo.repository.BootcampDBRepository;
 import co.com.backend.reactive.mongo.repository.RegisterInBootcampDBRepository;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Repository
@@ -27,5 +28,10 @@ public class RegisterInBootcampRepositoryAdapter extends AdapterOperations<UserR
     @Override
     public Mono<UserRegisterInBootcamp> saveRegister(UserRegisterInBootcamp userRegisterInBootcamp) {
         return super.save(userRegisterInBootcamp);
+    }
+
+    @Override
+    public Flux<UserRegisterInBootcamp> findRegisterInBootcamp(Long bootcampId) {
+        return repository.findRegisterInBootcamp(bootcampId).map(this::toEntity);
     }
 }
